@@ -1,4 +1,4 @@
-# backend-local
+# mini-project-4-backend-local
 
 Backend server 1 of **EE471 Mini Project 4: Digi Vincent**.
 
