@@ -1,0 +1,15 @@
+# pre-commit: runs these checks automatically on every "git commit".
+# Setup once:      pip install pre-commit  &&  pre-commit install
+# Run manually:    pre-commit run --all-files
+repos:
+  # Official ruff hooks (ruff = very fast Python linter + formatter).
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6   # ruff version (keep in sync with CI)
+    hooks:
+      # 1) ruff check = LINTING: finds bugs/bad practice (unused imports,
+      #    undefined names, import order...). --fix repairs what it can.
+      - id: ruff-check
+        args: [--fix]
+      # 2) ruff format = FORMATTING: rewrites code into one consistent style
+      #    (quotes, spacing, line length), like black.
+      - id: ruff-format

@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Model weights are downloaded or copied locally, never committed
+models/
+*.safetensors
+*.bin
+
+# Secrets (API keys, tokens) - never commit
+.env
+*.env

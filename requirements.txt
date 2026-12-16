@@ -1,0 +1,10 @@
+# Web server
+flask>=3.1
+
+# AI models (install torch with CUDA first, see README.md)
+torch
+transformers>=5
+diffusers>=0.35
+accelerate
+safetensors
+pillow

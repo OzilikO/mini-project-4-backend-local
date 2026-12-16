@@ -1,0 +1,57 @@
+# Lint-testing pipeline (same as In-class exercise Week 11, Task 2), plus the
+# API tests: checks every pull request to main before it can be merged.
+name: CI Linting
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Same ruff version as in .pre-commit-config.yaml.
+      - name: Install ruff and pre-commit
+        run: pip install ruff==0.17.6 pre-commit
+
+      - name: Ruff lint check
+        run: ruff check .
+
+      - name: Ruff format check
+        run: ruff format --check .
+
+      - name: Run pre-commit on all files
+        run: pre-commit run --all-files --show-diff-on-failure
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The tests replace the AI models with a fake, so torch, transformers
+      # and diffusers (several GB) are not needed here.
+      - name: Install test dependencies
+        run: pip install flask pillow pytest
+
+      - name: Run API tests
+        run: pytest -v

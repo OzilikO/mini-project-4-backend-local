@@ -1,0 +1,8 @@
+# ruff configuration (used by "ruff check", "ruff format" and the pre-commit hooks).
+
+# Match the Python version used in CI and in the local virtual environment (Python 3.12).
+target-version = "py312"
+line-length = 88
+
+# Never lint/format the local virtual environment.
+extend-exclude = [".venv"]

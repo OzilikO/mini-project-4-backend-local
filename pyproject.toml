@@ -1,0 +1,4 @@
+# Settings for pytest: run the tests from the repository root with "pytest".
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
