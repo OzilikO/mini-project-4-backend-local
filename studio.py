@@ -65,7 +65,24 @@ EXAMPLES = [
 # overflow the small model's context.
 HISTORY_TURNS = 4
 
-NEGATIVE_PROMPT = "blurry, low quality, distorted, deformed, text, watermark"
+# Every prompt is painted in Van Gogh's style. The style goes in front,
+# because Stable Diffusion only reads the first 77 tokens of a prompt, so a
+# long prompt would cut off a style added at the end.
+STYLE_PREFIX = (
+    "oil painting by Vincent van Gogh, post-impressionism, "
+    "thick impasto brushstrokes, swirling vivid colors"
+)
+NEGATIVE_PROMPT = (
+    "photo, photorealistic, 3d render, blurry, low quality, distorted, "
+    "deformed, text, watermark"
+)
+
+
+def styled_prompt(prompt: str) -> str:
+    """Add Van Gogh's painting style to a prompt that does not name it."""
+    if "van gogh" in prompt.lower():
+        return prompt
+    return f"{STYLE_PREFIX}, {prompt}"
 
 
 @dataclass
@@ -209,7 +226,7 @@ class ArtistStudio:
             pipe = self._load_image_pipe()
             generator = torch.Generator(device=self.device).manual_seed(seed)
             image = pipe(
-                prompt,
+                styled_prompt(prompt),
                 negative_prompt=NEGATIVE_PROMPT,
                 width=self.config.image_width,
                 height=self.config.image_height,
